@@ -12,11 +12,11 @@
    PICTURE: the card itself — photos slide upward, 10s each.
    COLOUR and TYPE: black ground, white and grey text, grey progress dot; Akkurat Pro.
    LAYOUT: index | caption | spacer | 2:3 image | blank; stacks on phones. */
-@font-face{font-family:"Akkurat Pro";src:url(fonts/AkkuratPro-Regular.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap}
-@font-face{font-family:"Akkurat Pro";src:url(fonts/AkkuratPro-Italic.woff2) format("woff2");font-weight:400;font-style:italic;font-display:swap}
-@font-face{font-family:"Akkurat Pro";src:url(fonts/AkkuratPro-Bold.woff2) format("woff2");font-weight:700;font-style:normal;font-display:swap}
-@font-face{font-family:"Akkurat Pro";src:url(fonts/AkkuratPro-Light.woff2) format("woff2");font-weight:300;font-style:normal;font-display:swap}
-@font-face{font-family:"Akkurat Pro";src:url(fonts/AkkuratPro-LightItalic.woff2) format("woff2");font-weight:300;font-style:italic;font-display:swap}
+@font-face{font-family:"Akkurat Pro";src:url(AkkuratPro-Regular.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Akkurat Pro";src:url(AkkuratPro-Italic.woff2) format("woff2");font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:"Akkurat Pro";src:url(AkkuratPro-Bold.woff2) format("woff2");font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:"Akkurat Pro";src:url(AkkuratPro-Light.woff2) format("woff2");font-weight:300;font-style:normal;font-display:swap}
+@font-face{font-family:"Akkurat Pro";src:url(AkkuratPro-LightItalic.woff2) format("woff2");font-weight:300;font-style:italic;font-display:swap}
 :root{color-scheme:dark;--bg:#000;--ink:#fff;--mute:#fff;--card:#141414;--line:#262626;--acc:#ff4f00}
 
 *{box-sizing:border-box;min-width:0}
@@ -260,7 +260,7 @@ const SNAPSHOT=[
 ,
  {id:"contact",timestamp:"2019-01-01T12:00:00Z",caption:"adrian@tw4f.com\n+1.619.794.5500",media:["20251021_01"],nolink:true},
  {id:"adrian-48",timestamp:"2020-01-01T12:00:00Z",caption:"Adrián González-López is an architect and the founder of Target with Four Faces, established in 2024. He graduated in architecture (B.Arch) and fine arts (BFA) from the [Rhode Island School of Design](https://www.risd.edu/).\n\nHe’s worked under the mentorship of [Robert “Bob” Leathers](https://unwall.app/www.sandiegouniontribune.com/2019/02/03/with-plans-for-a-new-home-in-sherman-heights-nonprofit-space-4-art-looks-to-the-future) of Leathers & Associates, and at Adjaye Associates as a key collaborator on the concept for the Ancestral Memorial to the Enslaved, featured in *The Laboratory of the Future*, the 2023 Venice Architecture Biennale, among other high-profile projects.\n\nIn recent years he has turned toward general contracting, restorative work, high-end woodworking and project management, as a way to deepen his design practice.",media:["adrian-blank"],nolink:true}
-].map(p=>({...p,permalink:p.nolink?"":IG+p.id+"/",media:p.media.map(m=>({id:m,src:/-blank$/.test(m)?"":"img/"+m+".jpg"}))}));
+].map(p=>({...p,permalink:p.nolink?"":IG+p.id+"/",media:p.media.map(m=>({id:m,src:/-blank$/.test(m)?"":m+".jpg"}))}));
 
 // --- Instagram / feed sync, at most once per checkEveryDays ---
 async function loadPosts(){
