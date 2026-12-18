@@ -486,8 +486,8 @@ function layoutPanel(){const m=24,main=document.querySelector("main"),tx=new DOM
   document.body.style.setProperty("--shift",(m-left)+"px");
   document.body.style.setProperty("--pw",Math.max(320,innerWidth-r.width-m*3-8)+"px");}
 function openPanel(url){
-  /* sites that refuse to be shown in the panel: go straight to them instead */
-  if(/^https?:\/\/([^/]+\.)?architecturaldigest\.com\//i.test(url)){location.assign(url);return;}
+  /* sites that refuse to be shown in the panel: open them in a new tab instead */
+  if(/^https?:\/\/([^/]+\.)?architecturaldigest\.com\//i.test(url)){window.open(url,"_blank","noopener");return;}
 let host="";try{host=new URL(url).hostname.replace(/^www\./,"")}catch(e){}
   $("mailForm").hidden=true;$("pBody").hidden=false;
   $("pHost").textContent=host;$("pFrame").src=url;
